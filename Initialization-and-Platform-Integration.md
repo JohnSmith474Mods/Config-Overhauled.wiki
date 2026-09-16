@@ -1,33 +1,62 @@
 Config Overhauled requires explicit path resolution during the primary boot sequence of the host environment. Client-side graphical interface generation mandates platform-specific screen factory registration.
 
-## Dependency Management
+# Dependency Management
 
-Add the Modrinth Maven repository and the library dependency to build.gradle. Replace [VERSION] with the target release version.
+Add the Modrinth Maven repository to the root build configuration. Add the library dependencies to the respective subproject build files. Replace `[MOD_VERSION]` and `[GAME_VERSION]` with the target release version.
+
+## Root Project (`build.gradle`)
 
 ```groovy
-repositories {
-    maven {
-        name = "Modrinth"
-        url = "https://api.modrinth.com/maven"
+allprojects {
+    repositories {
+        // ...
+        maven {
+            name = "Modrinth"
+            url = "[https://api.modrinth.com/maven](https://api.modrinth.com/maven)"
+        }
     }
-}
-
-dependencies {
-    modImplementation "maven.modrinth:config-overhauled:[VERSION]"
 }
 ```
 
-### Fabric
+## Common Project (`common/build.gradle`)
 
-This project depends on [NightConfig](https://github.com/TheElectronWill/night-config). In order for fabric projects to resolve [NightConfig](https://github.com/TheElectronWill/night-config), add the following two dependencies:
+Use the NeoForge version for the common project dependency.
+
+```groovy
+dependencies {
+    // ...
+    compileOnly "maven.modrinth:config-overhauled:[MOD_VERSION]+[GAME_VERSION]-neoforge"
+}
+```
+
+## Fabric Project (`fabric/build.gradle`)
+
+This project depends on [NightConfig](https://github.com/TheElectronWill/night-config). Explicitly add [NightConfig](https://github.com/TheElectronWill/night-config) for the development environment runtime. This resolves the dependency within the local build environment and does not bundle the library into the compiled modification.
 
 ```java
 dependencies {
     // ...
+    modApi "maven.modrinth:config-overhauled:[MOD_VERSION]+[GAME_VERSION]-fabric"
 
     // Explicitly add Night Config for the development environment runtime
     implementation "com.electronwill.night-config:toml:3.8.3"
     implementation "com.electronwill.night-config:core:3.8.3"
+}
+```
+
+## Forge Project (`forge/build.gradle`)
+```groovy
+dependencies {
+    // ...
+    implementation "maven.modrinth:config-overhauled:[MOD_VERSION]+[GAME_VERSION]-forge"
+}
+```
+
+## NeoForge Project (`neoforge/build.gradle`)
+```groovy
+dependencies {
+    // ...
+    implementation "maven.modrinth:config-overhauled:[MOD_VERSION]+[GAME_VERSION]-neoforge"
 }
 ```
 
