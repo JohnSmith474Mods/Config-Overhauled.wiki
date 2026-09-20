@@ -46,4 +46,4 @@
 * [Disk I/O Overrides](Advanced-Implementations-and-Custom-GUI-Generation#disk-io-overrides)
 * [GUI Implementation Pitfalls](Advanced-Implementations-and-Custom-GUI-Generation#gui-implementation-pitfalls)
 
-### [API Reference](#api-reference)
+### [API Reference](API-Reference)
