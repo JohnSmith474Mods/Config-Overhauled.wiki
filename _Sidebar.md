@@ -45,3 +45,5 @@
 * [Custom Screen Factories](Advanced-Implementations-and-Custom-GUI-Generation#custom-screen-factories)
 * [Disk I/O Overrides](Advanced-Implementations-and-Custom-GUI-Generation#disk-io-overrides)
 * [GUI Implementation Pitfalls](Advanced-Implementations-and-Custom-GUI-Generation#gui-implementation-pitfalls)
+
+### [API Reference](#API-Reference)
