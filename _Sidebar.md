@@ -1,4 +1,4 @@
-### [Developer Documentation](Home)
+### [Home](Home)
 
 ### [Architecture and Core Concepts](Architecture-and-Core-Concepts)
 * [Structural Hierarchy](Architecture-and-Core-Concepts#structural-hierarchy)
